@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Hotel Booking Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "hotel_id", "value": "1" },
+    { "key": "room_type_id", "value": "1" },
+    { "key": "room_id", "value": "1" },
+    { "key": "guest_id", "value": "1" },
+    { "key": "booking_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"admin\",\"password\":\"Admin@123\"}"
+            }
+          }
+        },
+        {
+          "name": "Register User (Admin only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"reception1\",\"password\":\"Reception@123\",\"full_name\":\"Front Desk\",\"email\":\"reception1@example.com\",\"role_name\":\"Receptionist\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hotels",
+      "item": [
+        {
+          "name": "Create Hotel",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/hotels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hotel_name\":\"Grand Palace\",\"city\":\"Mumbai\",\"country\":\"India\",\"star_rating\":5}"
+            }
+          }
+        },
+        {
+          "name": "List Hotels",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/hotels?page=1&page_size=20"
+          }
+        },
+        {
+          "name": "Get Hotel",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/hotels/{{hotel_id}}"
+          }
+        },
+        {
+          "name": "Update Hotel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/hotels/{{hotel_id}}",
+            "body": { "mode": "raw", "raw": "{\"hotel_name\":\"Grand Palace Updated\",\"city\":\"Mumbai\"}" }
+          }
+        },
+        {
+          "name": "Delete Hotel",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/hotels/{{hotel_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Types",
+      "item": [
+        {
+          "name": "Create Room Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/room-types",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hotel_id\":{{hotel_id}},\"type_name\":\"Deluxe\",\"base_rate\":120.00,\"max_occupancy\":2}"
+            }
+          }
+        },
+        {
+          "name": "List Room Types",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/room-types?hotel_id={{hotel_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/rooms",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hotel_id\":{{hotel_id}},\"room_type_id\":{{room_type_id}},\"room_number\":\"101\",\"floor\":1}"
+            }
+          }
+        },
+        {
+          "name": "List Available Rooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/rooms/available?hotel_id={{hotel_id}}&check_in_date=2026-08-01&check_out_date=2026-08-05"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guests",
+      "item": [
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/guests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"first_name\":\"Asha\",\"last_name\":\"Rao\",\"email\":\"asha@example.com\",\"phone\":\"9876543210\"}"
+            }
+          }
+        },
+        {
+          "name": "List Guests",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/guests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"guest_id\":{{guest_id}},\"hotel_id\":{{hotel_id}},\"check_in_date\":\"2026-08-01\",\"check_out_date\":\"2026-08-05\",\"rooms\":[{\"room_id\":{{room_id}},\"rate_per_night\":120.00,\"guests_count\":2}]}"
+            }
+          }
+        },
+        {
+          "name": "Check In",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/bookings/{{booking_id}}/check-in"
+          }
+        },
+        {
+          "name": "Check Out",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/bookings/{{booking_id}}/check-out"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/bookings/{{booking_id}}/cancel"
+          }
+        },
+        {
+          "name": "Booking History (Guest)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/bookings/guest/{{guest_id}}/history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Booking Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/reports/bookings?from_date=2026-07-01&to_date=2026-08-31"
+          }
+        },
+        {
+          "name": "Occupancy Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/reports/occupancy?as_of_date=2026-07-15"
+          }
+        },
+        {
+          "name": "Revenue Report (Excel export)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/api/reports/revenue?from_date=2026-07-01&to_date=2026-08-31&export_format=excel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/health" }
+        }
+      ]
+    }
+  ]
+}
